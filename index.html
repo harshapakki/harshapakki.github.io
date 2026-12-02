@@ -86,6 +86,8 @@ button{font:inherit; color:inherit; cursor:pointer}
 .btn.pri{background:var(--ink); color:var(--paper)}
 .btn.pri:hover{box-shadow:3px 3px 0 var(--red)}
 .btn.sm{padding:6px 12px; font-size:.78rem}
+.tb .btn.sm{height:34px; padding:0 12px; white-space:nowrap}
+@media (max-width:520px){.tb .btn.sm.opt{display:none}}
 
 /* ---------- hero ---------- */
 .hero{padding-block:clamp(44px,8vh,84px) clamp(36px,6vh,64px)}
@@ -376,6 +378,8 @@ footer .tblock{font-size:.68rem}
       <a href="#contact">Contact</a>
     </nav>
     <div class="tb">
+      <a class="btn sm pri" href="Harsha_Pakki_Resume.pdf" download>Resume</a>
+      <a class="btn sm opt" href="https://www.linkedin.com/in/hpakki/" target="_blank" rel="noopener">LinkedIn</a>
       <button class="ib" id="theme" aria-label="Switch between paper and blueprint theme" title="Paper / blueprint">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
       </button>
@@ -397,8 +401,9 @@ footer .tblock{font-size:.68rem}
       <p class="lede">I build AI agents and machine-learning systems on top of the software a business already runs. Full stack: from the legacy ERP and its API to the model, the app and the deployment pipeline. Currently embedded with a manufacturer, with 8+ systems in production.</p>
       <div class="cta">
         <a class="btn pri" href="#work">Read the case studies</a>
-        <a class="btn" href="mailto:harshapakki@gmail.com">Email me</a>
+        <a class="btn" href="Harsha_Pakki_Resume.pdf" download>Download resume</a>
         <a class="btn" href="https://www.linkedin.com/in/hpakki/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="mailto:harshapakki@gmail.com">Email me</a>
       </div>
     </div>
     <table class="tblock" aria-label="Summary">
@@ -476,7 +481,7 @@ footer .tblock{font-size:.68rem}
         <h3>Digitising 1,800 engineering drawings for the price of a team lunch</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Scanned drawings across 97 part families had to become structured, catalogue-valid data. By hand: about a month and $3-5K. With the best model on every page: accurate, and too expensive to repeat.</dd>
-          <dt>Built</dt><dd>A <b>four-step escalation ladder</b>. Cheap and exact first, one vision read next, a second read only on evidence, people last. Confidence comes from <b>physical cross-checks</b> (OCR agreement, geometry, mass against printed weight), never from the model's opinion of itself.</dd>
+          <dt>Built</dt><dd>A <b>four-step escalation ladder</b>. Cheap and exact first, one vision read next, a second read only on evidence, people last. Confidence comes from <b>physical cross-checks</b> (OCR agreement, geometry, mass against printed weight), never from the model's opinion of itself. In production, <b>five extraction agents</b> ran in Docker behind one rate-limited model proxy: rotation-aware rendering, local OCR, one whole-page vision read, then a blind second read of the uncertain rows. The output is one dataset per part family, merged into the part master that the part-matching agent searches.</dd>
           <dt>Result</dt><dd>Extraction became priceable per drawing instead of per project.
             <div class="dim">3 days · about $150 total</div>
             <div class="dim">90% on adjudicated core fields</div></dd>
@@ -570,7 +575,8 @@ footer .tblock{font-size:.68rem}
         <dl class="pbr">
           <dt>Problem</dt><dd>Staff already had Microsoft 365 Copilot, but it could not see the ERP or the shop floor, and internal apps had no approved way to call a model.</dd>
           <dt>Built</dt><dd>A layer that turns each person's own Copilot into a standard, <b>OpenAI-compatible AI service</b>: a key per app, the model chosen per app in a control panel, named conversations per topic, a one-click installer and a tray app. A <b>drop-in client kit</b> gives any web app a chat call and an assistant that reads what is on screen and runs the actions the app lists. On top of it: an assistant inside the quoting system, plain-language questions over the <b>IBM i ERP</b>, and AI suggestions in the production scheduler.</dd>
-          <dt>Result</dt><dd>Every request runs on the user's own licence. The model writes SQL, the service checks it is read-only before it reaches the ERP, and answers must come from data read in that conversation. That rule caught and stopped a model answering from memory.
+          <dt>Result</dt><dd>Every request runs on the user's own licence. The model writes SQL, the service checks it is read-only before it reaches the ERP, and answers must come from data read in that conversation. That rule caught and stopped a model answering from memory. The ERP assistant also blocks 181 sensitive tables, caps results at 500 rows and cancels any query after 60 seconds. It is in pilot with approved users.
+            <div class="dim">independent probe: 21 of 101 unsafe statements got through before the fix, 0 after</div>
             <div class="dim">answers matched direct ERP queries</div>
             <div class="dim">live-board answers matched the board</div></dd>
         </dl>
@@ -596,7 +602,7 @@ footer .tblock{font-size:.68rem}
       </div>
     </article>
 
-    <div class="sub-h" id="agentic"><span class="lbl">Agentic engineering</span><h3>Agents that can be trusted with real systems</h3></div>
+    <div class="sub-h" id="agentic"><span class="lbl">Agentic engineering</span><h3>Agents that can be trusted with production systems</h3></div>
     <p class="sub-p">An agent is only as good as the tools, context and limits it is given. I engineer all three, so an agent can act on an ERP or a codebase without being able to damage either.</p>
     <div class="fig" id="kgFig" style="margin:6px 0 22px">
       <div class="fig-h"><span class="lbl">Fig. 7</span><span class="cap">Unified knowledge graph: every repository as one graph, so an AI agent gets exact context instead of raw files</span>
@@ -627,14 +633,14 @@ footer .tblock{font-size:.68rem}
     <p class="sub-p">A model nobody uses has no return. Alongside the systems, I build the training, the everyday agents and the clean data that make AI part of the working day.</p>
     <div class="grid3 reveal">
       <div class="cell"><div class="k">TRAINING</div><h4>A curriculum, not a demo</h4><p>A four-tier, 12-week AI curriculum for staff. The first session, AI 101 with Microsoft Copilot, reached about 65 people across two sites, with paid licences moved to the people using them.</p></div>
-      <div class="cell"><div class="k">EVERYDAY AGENTS</div><h4>Five agents for real questions</h4><p>Copilot agents for IT how-to answers, engineering print analysis and coding, plus a part matcher that reads an uploaded drawing and ranks the ten most similar existing parts with reasons.</p></div>
+      <div class="cell"><div class="k">EVERYDAY AGENTS</div><h4>Copilot agents for real questions</h4><p>Built in Microsoft Copilot. An <b>IT document agent</b> answers how-to questions from the IT library. A <b>part matcher</b> reads an uploaded drawing, ranks the ten most similar existing parts with reasons and drafts the new part-master row. A <b>prints analyst</b> classifies drawings five at a time and writes "Missing on Drawing" or "Manual Review" instead of guessing. A <b>coding agent</b> plans patches and debugs from logs.</p></div>
       <div class="cell"><div class="k">AGENT-READY DATA</div><h4>Clean sources before clever prompts</h4><p>27 print-family datasets merged into one part master with quality flags, document libraries structured for retrieval, and ERP routing data exposed through a read-only API.</p></div>
     </div>
 
     <div class="sub-h"><span class="lbl">The business side</span><h3>How I decide what is worth building</h3></div>
     <p class="sub-p">I moved from engineering into product ownership and back to the field, so I read a P&amp;L as readily as a stack trace. Every system above was justified in the customer's own unit before a line of code was written.</p>
     <div class="grid4 reveal">
-      <div class="cell"><div class="k">01</div><h4>Start with the operator, not the ticket</h4><p>The bottleneck is rarely the one named in the meeting. On one product it turned out to be hand-configured installs, not the software.</p></div>
+      <div class="cell"><div class="k">01</div><h4>Start with the operator, not the ticket</h4><p>The bottleneck is rarely the one named in the meeting. On one product it turned out to be hand-configured installs, not the software. On the shop floor, a study of 54,147 machine-side entries over 90 days showed 38% of good-part counts were keyed in the last hour of a shift, which explained why the live board looked wrong.</p></div>
       <div class="cell"><div class="k">02</div><h4>Agree the number before the work</h4><p>Accept and stop thresholds are set up front. Two roadmap items were retired for missing theirs, with the reasoning written down.</p></div>
       <div class="cell"><div class="k">03</div><h4>Price AI by what it costs to run</h4><p>Credits sized against measured cost to serve, the paywall placed after first value, and work priced per unit instead of per project.</p></div>
       <div class="cell"><div class="k">04</div><h4>Payback over novelty</h4><p>Days per quote, scrap percentage, dollars per drawing. If a system cannot move a number the business already tracks, it does not get built.</p></div>
