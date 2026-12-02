@@ -355,12 +355,45 @@ input[type=range]{width:100%; accent-color:var(--red)}
 footer{padding:0 0 34px}
 footer .tblock{font-size:.68rem}
 
-.reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
-.reveal.in{opacity:1; transform:none}
+/* ---------- motion: the sheet is drawn as you scroll ---------- */
+/* gated on html.motion, which the script sets only when motion is allowed */
+.top::after{content:""; position:absolute; left:0; right:0; bottom:-3px; height:2px; background:var(--red); transform-origin:0 50%; transform:scaleX(var(--p,0)); pointer-events:none}
+.motion body{background-position:0 var(--gy,0px)}
+/* plotter wipe: blocks are drawn left to right instead of fading up */
+.motion .reveal{opacity:0}
+.motion .reveal.in{opacity:1; animation:wipe .95s cubic-bezier(.2,.7,.2,1) both}
+.motion .reveal.done{animation:none}
+/* grids and tables: the frame is drawn first, then the cells fill in one by one */
+.motion .reveal.stag > *, .motion .reveal.rows tr{opacity:0; transform:translateY(10px); transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); transition-delay:calc(var(--i,0) * 75ms + .3s)}
+.motion .reveal.stag.in > *, .motion .reveal.rows.in tr{opacity:1; transform:none}
+/* sheet header: the border is ruled across, then the sheet number is stamped */
+.motion .sheet-h{border-top-color:transparent; position:relative}
+.motion .sheet-h::before{content:""; position:absolute; left:0; right:0; top:-2px; height:2px; background:var(--ink); transform:scaleX(0); transform-origin:0 50%; transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.motion .sheet-h.in::before{transform:scaleX(1)}
+.motion .sheet-h .no{opacity:0; transform:scale(1.35) rotate(-4deg); transition:opacity .25s ease .55s, transform .35s cubic-bezier(.3,1.6,.5,1) .55s}
+.motion .sheet-h.in .no{opacity:1; transform:none}
+.motion .sheet-h .rule{transform:scaleX(0); transform-origin:0 50%; transition:transform .9s ease .35s}
+.motion .sheet-h.in .rule{transform:scaleX(1)}
+/* figures: registration marks are struck at two corners when a figure comes into view */
+.motion .fig{position:relative}
+.motion .fig::before,.motion .fig::after{content:""; position:absolute; width:14px; height:14px; pointer-events:none; opacity:0; transition:opacity .3s ease .7s, transform .5s cubic-bezier(.2,.7,.2,1) .7s}
+.motion .fig::before{left:-7px; top:-7px; border-left:2px solid var(--red); border-top:2px solid var(--red); transform:translate(10px,10px)}
+.motion .fig::after{right:-7px; bottom:-7px; border-right:2px solid var(--red); border-bottom:2px solid var(--red); transform:translate(-10px,-10px)}
+.motion .fig.in::before,.motion .fig.in::after{opacity:1; transform:none}
+/* hero: one drawn-in sequence on load */
+@keyframes wipe{from{clip-path:inset(-12px 100% -12px -12px)} to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes rise{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
+.motion .hero .role{animation:rise .5s ease both}
+.motion .hero h1{animation:wipe 1.1s cubic-bezier(.2,.7,.2,1) .15s both}
+.motion .hero .lede{animation:rise .6s ease .75s both}
+.motion .hero .cta{animation:rise .6s ease .95s both}
+.motion .hero .tblock tr{animation:rise .4s ease both; animation-delay:calc(var(--i,0) * 90ms + .6s)}
+.num{font-variant-numeric:tabular-nums}
+@media print{.motion .reveal,.motion .reveal.stag > *,.motion .reveal.rows tr,.motion .sheet-h .no{opacity:1!important; transform:none!important; animation:none!important}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important; transition:none!important}
   html{scroll-behavior:auto}
-  .reveal{opacity:1; transform:none}
+  .reveal{opacity:1; transform:none; clip-path:none}
 }
 </style>
 </head>
@@ -921,14 +954,62 @@ const nav = $("nav"), menu = $("menu");
 menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", String(o)); });
 nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menu.setAttribute("aria-expanded", "false"); } });
 const links = [...nav.querySelectorAll("a")], targets = links.map(a => document.querySelector(a.getAttribute("href")));
+let ticking = false, revealCheck = null;
+function onScrollFx(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  root.style.setProperty("--p", max > 0 ? Math.min(1, scrollY / max).toFixed(4) : "0");
+  if (!reduce) root.style.setProperty("--gy", (scrollY * 0.12 % 24).toFixed(1) + "px");
+  if (revealCheck) revealCheck();
+  ticking = false;
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScrollFx); } }, { passive: true });
+addEventListener("resize", onScrollFx); onScrollFx();
 function spy(){ let cur = -1; targets.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; }); links.forEach((a, i) => a.classList.toggle("on", i === cur)); }
 addEventListener("scroll", spy, { passive: true }); spy();
 
 /* ---------- reveal ---------- */
 if ("IntersectionObserver" in window && !reduce) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .06 });
-  document.querySelectorAll(".reveal").forEach(n => io.observe(n));
-  setTimeout(() => document.querySelectorAll(".reveal").forEach(n => n.classList.add("in")), 2500);
+  root.classList.add("motion");
+  /* headings and intros are drawn too, not only the blocks that were marked up */
+  document.querySelectorAll("section h2, section .intro, .sub-h, .sub-p").forEach(n => n.classList.add("reveal"));
+  /* cells and rows get an index so they fill in one after another */
+  document.querySelectorAll(".reveal.grid3, .reveal.grid4, .reveal.facts").forEach(g => { g.classList.add("stag"); [...g.children].forEach((c, i) => c.style.setProperty("--i", i)); });
+  document.querySelectorAll("table.reveal").forEach(t => { t.classList.add("rows"); t.querySelectorAll("tr").forEach((r, i) => r.style.setProperty("--i", Math.min(i, 10))); });
+  document.querySelectorAll(".hero .tblock tr").forEach((r, i) => r.style.setProperty("--i", i));
+
+  /* count figures up from zero the first time they are seen */
+  const countUp = el => {
+    if (el.dataset.counted || el.children.length) return; el.dataset.counted = "1";
+    const text = el.textContent, re = /\d[\d,]*(?:\.\d+)?/g, parts = text.match(re);
+    if (!parts) return;
+    const vals = parts.map(p => ({ v: parseFloat(p.replace(/,/g, "")), d: (p.split(".")[1] || "").length, c: p.includes(",") }));
+    const t0 = performance.now(), dur = 1100; el.classList.add("num"); el.setAttribute("aria-label", text);
+    const fmt = (x, o) => { const s = x.toFixed(o.d); return o.c ? s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s; };
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); let i = 0;
+      el.textContent = text.replace(re, () => { const o = vals[i++]; return fmt(o.v * e, o); });
+      if (k < 1) requestAnimationFrame(step); else el.textContent = text;
+    };
+    requestAnimationFrame(step);
+  };
+  const nums = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => countUp(e.target), 350); nums.unobserve(e.target); } }), { threshold: .6 });
+  document.querySelectorAll(".dim, .facts b, .kg-facts b").forEach(n => nums.observe(n));
+
+  /* reveal on scroll position, checked each frame the page moves: no dependence on observer timing */
+  let pending = [...document.querySelectorAll(".reveal, .sheet-h, .fig")];
+  const show = () => {
+    if (!pending.length) return;
+    const vh = innerHeight;
+    pending = pending.filter(n => {
+      const r = n.getBoundingClientRect();
+      if (r.width === 0 && r.height === 0) return true;
+      if (r.bottom < 0) { n.classList.add("in", "done"); return false; }      /* already scrolled past: no animation */
+      if (r.top < vh * .92) { n.classList.add("in"); if (n.classList.contains("reveal")) setTimeout(() => n.classList.add("done"), 1300); return false; }
+      return true;
+    });
+  };
+  revealCheck = show; show();
+  addEventListener("load", show);
 } else document.querySelectorAll(".reveal").forEach(n => n.classList.add("in"));
 
 /* ---------- looping demos ---------- */
