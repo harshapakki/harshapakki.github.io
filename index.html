@@ -8,7 +8,7 @@
 <meta name="author" content="Harsha Prakash Pakki">
 <meta name="theme-color" content="#f3f0e8">
 <meta property="og:title" content="Harsha Pakki — AI / Forward Deployed Engineer">
-<meta property="og:description" content="Legacy systems in, AI-powered operations out. Five case studies, a system design, and the hybrid platform underneath.">
+<meta property="og:description" content="Legacy systems in, AI-powered operations out. Six case studies, a system design, and the hybrid platform underneath.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harshapakki.github.io/">
 <meta name="twitter:card" content="summary">
@@ -581,12 +581,63 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
 <section id="work">
   <div class="wrap">
     <div class="sheet-h"><span class="no">01 / 05</span><span class="lbl">Case studies</span><span class="rule"></span></div>
-    <h2>Five problems, from the shop floor up</h2>
-    <p class="intro">Each started with sitting next to the people doing the work. Results are in the customer's own numbers.</p>
+    <h2>Six problems, from the agent to the shop floor</h2>
+    <p class="intro">The first is the agent system behind the build pipeline, measured on the machines it runs on. The other five each started with sitting next to the people doing the work, and their results are in the customer's own numbers.</p>
 
     <article class="cs reveal">
       <div>
-        <div class="tag">CASE A · LEGACY → API → AI</div>
+        <div class="tag">CASE A · SYSTEM-LEVEL AGENTS</div>
+        <h3>Jarvis: an agent that answers as the machine it runs on, 8 agents across 4 machines behind one page</h3>
+        <dl class="pbr">
+          <dt>Problem</dt><dd>Teams adopting agents hit the same wall: an agent with no defined role, no context that outlasts a conversation, and no clear point at which work passes from a person to the agent and back. In the AI-accelerated solutions build pipeline that showed up as agents that each lived inside one desktop app, knew nothing of the machine they were on or of each other, and left four machines to be run from four keyboards.</dd>
+          <dt>Built</dt><dd>Jarvis is an open-source desktop voice agent (AGPL-3.0) that already sees and marks the screen, asks before risky actions, and answers from a second brain of notes it may cite and never rewrite. My contribution turns it into a team on real machines: a <b>headless hub</b> that puts <b>8 agents on 4 machines</b> behind one signed-in page, by voice or text. Each agent has a <b>persona</b>: the four machine agents answer as their own machine, such as the server's admin and the <b>system administrator</b> for the desktop PCs, and four helpers beside them carry specialist roles, such as the <b>cybersecurity analyst</b> and the web researcher. I carried the <b>second brain</b> onto the server, so context outlasts a chat, and kept memory per agent with explicit handoffs. <b>Handover from person to agent is staged</b> on the base project's ask-first setting: ask before every command first, act alone once trusted, and leave updates and enrolment with a person. I added <b>24 custom tools as typed contracts</b> (a schema-checked argument object, a timeout, and a result that says what to try next) and one <b>JSON message contract</b> between hub, bridge and desktop app. The base project's <b>MCP bridge</b> carries the same tools to Claude Code and Codex, and a Python REST service joins as the web-research agent through the same contract. I took the base project's <b>screen-aware, voice-first</b> interface to the phone and the hub: a marked area of the screen rides with the request to the machine agent that is asked, and the agent opens live windows on the page as it answers.</dd>
+          <dt>Result</dt><dd>The hub never connects in to a PC; every PC dials out to it. Each PC holds its own key, rotated every 30 days. Updates are signed, and the desktop agents' commands, file writes and app actions are written to an audit trail.
+            <div class="dim">8 agents with defined roles · 4 machines · 1 page</div>
+            <div class="dim">speech at 0.87 s of compute per second of audio (1.58 on one thread), on a CPU without AVX</div>
+            <div class="dim">signed updates in about 15 s · 100 MB shared in about 20 s</div></dd>
+        </dl>
+        <div class="stack">Node.js · Rust · Tauri · Python · WebSockets · MCP · ONNX Runtime · Parakeet · Claude · Gemini · OpenCode</div>
+      </div>
+      <div class="fig" style="margin-top:0">
+        <div class="fig-h"><span class="lbl">Fig. 2</span><span class="cap">One page in, every machine answering as itself</span></div>
+        <div class="fig-b">
+          <div class="flowd">
+            <div class="col">
+              <div class="nd">Phone<small>voice · text</small></div>
+              <div class="nd">Any browser<small>password + authenticator code</small></div>
+              <div class="nd old">Second brain<small>notes · cited, never edited</small></div>
+            </div>
+            <div class="arr">→</div>
+            <div class="col">
+              <div class="nd key">Hub<small>routing · message center · audit trail</small></div>
+              <div class="nd">Signed updates · shared files<small>only what changed is sent</small></div>
+            </div>
+            <div class="arr">→</div>
+            <div class="col">
+              <div class="nd">Server agent<small>admin of the server</small></div>
+              <div class="nd">PC agents<small>one per desktop, own key</small></div>
+              <div class="nd">Helper agents<small>security · web research · coding CLIs</small></div>
+            </div>
+          </div>
+          <div class="console fit" style="margin-top:12px">
+            <div class="q">› @scout what changed in the latest ONNX Runtime release?</div>
+            <div class="d"># asked by voice from the phone; Scout is reached by name from any device</div>
+            <div class="c">→ hub: sent to Scout by name · bare question only, no room transcript</div>
+            <div class="c">→ bridge on Scout's PC: one REST call with the question and a session name</div>
+            <div class="ok">✓ reply with sources, turn count and timing · answer shown in the message center</div>
+            <div class="d"># and when the request is about a machine:</div>
+            <div class="q">› what is filling the disk on the server?</div>
+            <div class="c">→ hub: goes to the server's own agent · tool show_storage {dir}</div>
+            <div class="ok">✓ safety: read-only, runs without asking · folders drawn on the page, biggest first</div>
+          </div>
+          <p class="fnote">Scout is a Python REST service that the bridge finds by health probe and registers as the web-research agent. The requests here are illustrative. Each PC dials out to the hub over WebSocket, so the hub never connects in to it. A request goes to the agent of the machine it concerns; a lead agent splits the work when everyone is addressed.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="cs reveal">
+      <div>
+        <div class="tag">CASE B · LEGACY → API → AI</div>
         <h3>Opening a decades-old ERP so quotes take a day, not three</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Prices, stock and routings lived in an AS/400 behind green screens. Estimators re-keyed them into a shared spreadsheet, one quote at a time.</dd>
@@ -598,7 +649,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
         <div class="stack">Python · FastAPI · ODBC · DB2 for i · PostgreSQL · React · SAML/OIDC</div>
       </div>
       <div class="fig" style="margin-top:0">
-        <div class="fig-h"><span class="lbl">Fig. 2</span><span class="cap">Wrapped, not replaced</span></div>
+        <div class="fig-h"><span class="lbl">Fig. 3</span><span class="cap">Wrapped, not replaced</span></div>
         <div class="fig-b">
           <div class="flowd">
             <div class="col">
@@ -625,7 +676,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
 
     <article class="cs reveal">
       <div>
-        <div class="tag">CASE B · APPLIED AI · COST</div>
+        <div class="tag">CASE C · APPLIED AI · COST</div>
         <h3>Digitising 1,800 engineering drawings for the price of a team lunch</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Scanned drawings across 97 part families had to become structured, catalogue-valid data. By hand: about a month and $3-5K. With the best model on every page: accurate, and too expensive to repeat.</dd>
@@ -637,7 +688,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
         <div class="stack">Python · vision models · OCR · local models via Ollama · golden-set evals</div>
       </div>
       <div class="fig" style="margin-top:0">
-        <div class="fig-h"><span class="lbl">Fig. 3</span><span class="cap">Cost per pass against how much is escalated. Drag it.</span></div>
+        <div class="fig-h"><span class="lbl">Fig. 4</span><span class="cap">Cost per pass against how much is escalated. Drag it.</span></div>
         <div class="fig-b">
           <canvas class="chart" id="costCanvas" height="220" aria-label="Blended cost per pass against escalation rate"></canvas>
           <label class="ctl" for="esc"><span>Escalated to the premium model</span><span id="escPct">35%</span></label>
@@ -653,7 +704,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
 
     <article class="cs solo reveal">
       <div>
-        <div class="tag">CASE C · SOFTWARE THAT MOVES METAL</div>
+        <div class="tag">CASE D · SOFTWARE THAT MOVES METAL</div>
         <h3>Closing the loop between a gauge and a CNC machine</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Operators measured parts, then typed tool-offset corrections into the controller by hand. Drift was caught late, and scrap followed.</dd>
@@ -667,7 +718,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
 
     <article class="cs reveal">
       <div>
-        <div class="tag">CASE D · MACHINE LEARNING FOR PLANNING</div>
+        <div class="tag">CASE E · MACHINE LEARNING FOR PLANNING</div>
         <h3>Scheduling a shop from two ERPs and two years of labor history</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Planners ran the shop from three spreadsheets. The run-time standards in the ERP understated real run time by about a third, so every schedule started from the wrong numbers.</dd>
@@ -679,7 +730,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
         <div class="stack">Infor LN · Epicor CMS on IBM i · machine learning · schedule optimisation · Windows authentication</div>
       </div>
       <div class="fig" style="margin-top:0">
-        <div class="fig-h"><span class="lbl">Fig. 4</span><span class="cap">Kept only because it beat the baseline</span></div>
+        <div class="fig-h"><span class="lbl">Fig. 5</span><span class="cap">Kept only because it beat the baseline</span></div>
         <div class="fig-b">
           <div class="bars">
             <div class="bar-h">Run-time estimate, typical error · 12,344 job steps</div>
@@ -695,7 +746,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
     </article>
 
     <div class="fig" id="schedFig" style="margin:0 0 10px">
-      <div class="fig-h"><span class="lbl">Fig. 5</span><span class="cap">ML-assisted scheduling: learn the real run times, then resequence the shop to cut late jobs</span>
+      <div class="fig-h"><span class="lbl">Fig. 6</span><span class="cap">ML-assisted scheduling: learn the real run times, then resequence the shop to cut late jobs</span>
         <button class="btn sm" id="runSched" aria-pressed="false">❚❚ Pause</button></div>
       <div class="fig-b">
         <div class="kg">
@@ -718,7 +769,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
 
     <article class="cs reveal">
       <div>
-        <div class="tag">CASE E · AI AS A SHARED SERVICE</div>
+        <div class="tag">CASE F · AI AS A SHARED SERVICE</div>
         <h3>Microsoft 365 Copilot as an AI service, with a legacy ERP as its data source</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Staff already had Microsoft 365 Copilot, but it could not see the ERP or the shop floor, and internal apps had no approved way to call a model.</dd>
@@ -731,7 +782,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
         <div class="stack">Microsoft 365 Copilot · OpenAI-compatible API · tool calling · DB2 for i · Hermes · OpenCode</div>
       </div>
       <div class="fig" style="margin-top:0">
-        <div class="fig-h"><span class="lbl">Fig. 6</span><span class="cap">Checked before it reaches the ERP</span></div>
+        <div class="fig-h"><span class="lbl">Fig. 7</span><span class="cap">Checked before it reaches the ERP</span></div>
         <div class="fig-b">
           <div class="console fit">
             <div class="q">› Which open orders for this part ship next week?</div>
@@ -750,10 +801,21 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
       </div>
     </article>
 
+    <div class="sub-h" id="fullstack"><span class="lbl">Full stack</span><h3>FastAPI behind, React in front, contracts in between</h3></div>
+    <p class="sub-p">The AI work above sits on ordinary full-stack engineering. These are the parts I build most often, each taken from a system I have built.</p>
+    <div class="grid3 reveal">
+      <div class="cell"><div class="k">BACKEND</div><h4>FastAPI services with typed contracts</h4><p>The quoting platform on async SQLAlchemy and PostgreSQL, the ERP opened as an API with reviewed named queries and a key per app, a shared model proxy with rate limits, and the gateway in front of an MCP server.</p></div>
+      <div class="cell"><div class="k">FRONT END</div><h4>React micro frontends</h4><p>Publishable packages with a typed host contract, where the host owns sign-in and APIs: an AI assistant shell with human approval of account changes and an org chart across 4 levels. Beside them, a GraphQL schema explorer with a business dictionary of 51 entities. Released with semantic-release.</p></div>
+      <div class="cell"><div class="k">DATABASE</div><h4>PostgreSQL schemas designed to change safely</h4><p>The quoting platform runs on 20 tables with UUID keys, 16 foreign keys each with an explicit delete rule, soft delete in place of a cascading delete, and a unique index added after a de-duplication pass so a duplicate cannot come back. Its 46 idempotent migration statements apply at start-up. Elsewhere on the platform, dashboards read through a read-only role and nightly backups are restore-tested.</p></div>
+      <div class="cell"><div class="k">DATA</div><h4>Where it started: pipelines</h4><p>SSIS pipelines over 10M+ records a day, PySpark on EMR and Glue, an ETL move from on-premises SQL Server to Spark on AWS, and SQL Server availability groups tuned for zero data loss. The habit of checking the data first came from here.</p></div>
+      <div class="cell"><div class="k">TOOL SERVERS</div><h4>Three MCP servers in Python</h4><p>24 tools over PostgreSQL with JSON-RPC routing, 16 deterministic tools on tree-sitter and Neo4j, and a standard-library code index whose whole tool list fits in 4,200 characters, short enough for small local models.</p></div>
+      <div class="cell"><div class="k">RELEASE</div><h4>Tested, reviewed, then promoted</h4><p>628 automated tests on the ERP assistant and an independent security review of it, golden-set and replay evaluations for AI features, and development promoted to production on the owner's word.</p></div>
+    </div>
+
     <div class="sub-h" id="agentic"><span class="lbl">Agentic engineering</span><h3>Agents that can be trusted with production systems</h3></div>
     <p class="sub-p">An agent is only as good as the tools, context and limits it is given. I engineer all three, so an agent can act on an ERP or a codebase without being able to damage either.</p>
     <div class="fig" id="kgFig" style="margin:6px 0 22px">
-      <div class="fig-h"><span class="lbl">Fig. 7</span><span class="cap">Unified knowledge graph: every repository as one graph, so an AI agent gets exact context instead of raw files</span>
+      <div class="fig-h"><span class="lbl">Fig. 8</span><span class="cap">Unified knowledge graph: every repository as one graph, so an AI agent gets exact context instead of raw files</span>
         <button class="btn sm" id="runKg" aria-pressed="false">❚❚ Pause</button></div>
       <div class="fig-b">
         <div class="kg">
@@ -786,7 +848,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
     </div>
 
     <div class="sub-h"><span class="lbl">The business side</span><h3>How I decide what is worth building</h3></div>
-    <p class="sub-p">I moved from engineering into product ownership and back to the field, so I read a P&amp;L as readily as a stack trace. Every system above was justified in the customer's own unit before a line of code was written.</p>
+    <p class="sub-p">I moved from engineering into product ownership and back to the field, so I read a P&amp;L as readily as a stack trace. Every customer system above was justified in the customer's own unit before a line of code was written.</p>
     <div class="grid4 reveal">
       <div class="cell"><div class="k">01</div><h4>Start with the operator, not the ticket</h4><p>The bottleneck is rarely the one named in the meeting. On one product it turned out to be hand-configured installs, not the software. On the shop floor, a study of 54,147 machine-side entries over 90 days showed 38% of good-part counts were keyed in the last hour of a shift, which explained why the live board looked wrong.</p></div>
       <div class="cell"><div class="k">02</div><h4>Agree the number before the work</h4><p>Accept and stop thresholds are set up front. Two roadmap items were retired for missing theirs, with the reasoning written down.</p></div>
@@ -803,7 +865,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
     <h2 id="hybrid">One pipeline, two places to run: on site and on AWS</h2>
     <p class="intro">Core operational systems cannot depend on an internet link, but not everything belongs in the building. Each workload runs where its constraints put it: Kubernetes on site next to the ERP and the machines, AWS for elastic and off-site work, and one pipeline that ships to both.</p>
     <div class="fig" id="deployFig" style="margin:26px 0 22px">
-      <div class="fig-h"><span class="lbl">Fig. 8</span><span class="cap"><span class="mono">git push origin main</span>, and it is live on site and on AWS. Nobody logs in to a server.</span>
+      <div class="fig-h"><span class="lbl">Fig. 9</span><span class="cap"><span class="mono">git push origin main</span>, and it is live on site and on AWS. Nobody logs in to a server.</span>
         <button class="btn sm" id="runPipe" aria-pressed="false">❚❚ Pause</button></div>
       <div class="fig-b">
         <div class="pipe" id="pipe"></div>
@@ -841,7 +903,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
     <p class="sub-p">Engineers needed the Universal Robots simulator to write and test robot programs away from the machines. It is normally run as a virtual machine, and company infrastructure did not allow engineers to run their own. I packaged it in Docker instead, with one-click launchers for 11 robot models and programs kept on persistent storage.</p>
     <p class="sub-p">The simulator's teach-pendant screen is a Linux desktop application, so it has to reach the engineer through a browser. VNC speaks raw TCP and browsers speak HTTP; this is the bridge, with only HTTPS exposed.</p>
     <div class="fig reveal">
-      <div class="fig-h"><span class="lbl">Fig. 9</span><span class="cap">Each hop lights up the OSI layers it works at. Select one to stop on it.</span>
+      <div class="fig-h"><span class="lbl">Fig. 10</span><span class="cap">Each hop lights up the OSI layers it works at. Select one to stop on it.</span>
         <button class="btn sm" id="runPlat" aria-pressed="false">❚❚ Pause</button>
       </div>
       <div class="fig-b">
@@ -930,7 +992,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
 <section id="experience">
   <div class="wrap">
     <div class="sheet-h"><span class="no">04 / 05</span><span class="lbl">Experience &amp; stack</span><span class="rule"></span></div>
-    <h2>Data, then software, then product, then the field</h2>
+    <h2>Started in data, moved to full stack, now AI</h2>
     <div class="xp" style="margin-top:26px">
       <div class="reveal">
         <article class="job">
@@ -942,6 +1004,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
               <li>Site network, firewall and remote access, documented for handover.</li>
               <li><b>ML-assisted production scheduling</b>, a hardened HTTPS app platform with verified backups, and an AI training series for about 65 staff.</li>
               <li><b>Microsoft 365 Copilot exposed as an OpenAI-compatible service</b> for internal apps, with guarded, read-only questions over the IBM i ERP.</li>
+              <li><b>Jarvis, a system-level agent for every machine</b>, my contribution to the AI-accelerated solutions build pipeline: an open-source desktop voice agent extended to 8 agents on 4 machines behind one signed-in page, with 24 custom tools as typed contracts on top of its second brain of notes.</li>
             </ul></div>
         </article>
         <article class="job">
@@ -988,7 +1051,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
           <tr><td>07</td><td>Platform</td><td>Docker, Kubernetes, Helm, Gitea, semantic-release, Uptime Kuma and CloudWatch monitoring, automated backups to S3</td></tr>
           <tr><td>08</td><td>Network</td><td>OSI L1–L7, TCP/IP, TLS, nginx, WebSockets, noVNC, WireGuard, Tailscale, Sophos XGS</td></tr>
           <tr><td>09</td><td>Security</td><td>Firewalls, VPN, TLS and internal PKI, SAML / OIDC, least-privilege IAM, read-only roles</td></tr>
-          <tr><td>10</td><td>Data</td><td>PostgreSQL, SQL Server, DB2 for i, Spark, Neo4j</td></tr>
+          <tr><td>10</td><td>Data</td><td>PostgreSQL, SQL Server, DB2 for i, Spark, Databricks, Neo4j</td></tr>
           <tr><td>11</td><td>Web</td><td>FastAPI, React, Next.js, React Native, GraphQL</td></tr>
           <tr><td>12</td><td>Shop floor</td><td>Siemens 828D, Keyence gauges, OPC, Power Automate, Infor LN, Epicor CMS on IBM i</td></tr>
           <tr><td>13</td><td>Business</td><td>Operator discovery, unit economics, pricing and packaging, experiment design</td></tr>
