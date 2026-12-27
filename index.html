@@ -8,7 +8,7 @@
 <meta name="author" content="Harsha Prakash Pakki">
 <meta name="theme-color" content="#f3f0e8">
 <meta property="og:title" content="Harsha Pakki — AI / Forward Deployed Engineer">
-<meta property="og:description" content="Legacy systems in, AI-powered operations out. Six case studies, a system design, and the hybrid platform underneath.">
+<meta property="og:description" content="Legacy systems in, AI-powered operations out. Five case studies, a system design, and the hybrid platform underneath.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://harshapakki.github.io/">
 <meta name="twitter:card" content="summary">
@@ -265,6 +265,7 @@ input[type=range]{width:100%; accent-color:var(--red)}
 @media (max-width:900px){.grid4,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:541px) and (max-width:900px){.grid3 .cell:last-child:nth-child(odd),.grid4 .cell:last-child:nth-child(odd){grid-column:1 / -1}}
 @media (max-width:540px){.grid4,.grid3{grid-template-columns:1fr}}
+@media (min-width:901px){.grid3 .cell:last-child:nth-child(3n+2){grid-column:span 2}}
 .cell{padding:15px 16px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); margin:0 -1px -1px 0}
 .cell .k{font-family:var(--mono); font-size:.66rem; color:var(--red); letter-spacing:.06em}
 .cell h4{font-family:var(--head); font-size:1rem; font-weight:600; margin:4px 0 5px; line-height:1.25}
@@ -357,90 +358,6 @@ input[type=range]{width:100%; accent-color:var(--red)}
 .toast{font-family:var(--mono); font-size:.74rem; color:var(--ok)}
 footer{padding:0 0 34px}
 footer .tblock{font-size:.68rem}
-
-/* ---------- exploded view: the system comes apart as you scroll ---------- */
-.xv{padding-block:0; height:760vh; position:relative}
-.xv-stage{position:sticky; top:0; height:100vh; height:100svh; min-height:560px; padding-top:56px; overflow:hidden; display:grid; grid-template-rows:auto minmax(0,1fr) auto}
-.xv-head{width:100%; padding-top:14px; position:relative; z-index:2}
-.xv-head h2{font-size:clamp(1.25rem,2.5vw,1.9rem); margin:4px 0 0}
-.xv-scene{position:relative; min-height:0; min-width:0; perspective:1800px; display:grid; place-items:center; cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none}
-.xv-scene.drag{cursor:grabbing}
-.xv-floor{position:absolute; left:50%; bottom:5%; width:min(52vw,620px); height:70px; transform:translateX(-50%); background:radial-gradient(closest-side, color-mix(in srgb,var(--ink) 30%,transparent), transparent); filter:blur(8px); opacity:calc(.85 - .5 * var(--t,0)); pointer-events:none}
-.xv-fit{transform:scale(var(--s,1)); transform-style:preserve-3d}
-.xv-stack{width:460px; height:280px; position:relative; transform-style:preserve-3d; transform:rotateX(calc(57deg + var(--rx,0deg))) rotateZ(calc(-30deg - 16deg * var(--t,0) + var(--rz,0deg)))}
-.xv-fit,.xv-stack{pointer-events:none}
-.xv-plate{position:absolute; inset:0; transform-style:preserve-3d; pointer-events:auto; cursor:pointer;
-  transform:translate3d(calc(var(--o,0) * 46px), calc(var(--o,0) * -10px), var(--z,0px));
-  background:linear-gradient(135deg, color-mix(in srgb,var(--c) 14%,var(--card)) 0%, color-mix(in srgb,var(--card) 92%,transparent) 55%);
-  border:1.5px solid var(--ink); border-left:8px solid var(--c);
-  box-shadow:-1px 1px 0 var(--ink),-2px 2px 0 var(--ink),-3px 4px 0 var(--ink),-4px 5px 0 var(--ink),-5px 6px 0 var(--ink),-6px 8px 0 var(--ink),-7px 9px 0 var(--ink),-22px 30px 26px color-mix(in srgb,var(--ink) 22%,transparent);
-  transition:opacity .3s ease}
-.xv-plate > b{position:absolute; left:10px; bottom:5px; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--soft); display:flex; gap:7px; align-items:center; pointer-events:none}
-.xv-plate > b i{font-style:normal; border:1px solid var(--ink); border-radius:50%; width:18px; height:18px; display:grid; place-items:center; color:var(--ink); background:var(--card)}
-.xv-parts{position:absolute; inset:16px 14px 32px 14px; display:flex; gap:9px; transform-style:preserve-3d; pointer-events:none}
-.xv-part{flex:1 1 0; min-width:0; pointer-events:auto; position:relative; border:1.5px solid var(--ink); background:var(--card); color:var(--ink); padding:4px; cursor:pointer;
-  font-family:var(--cond); font-weight:600; font-size:13px; line-height:1.12; letter-spacing:.05em; text-transform:uppercase; text-align:center; display:grid; place-items:center;
-  transform:translate3d(calc((var(--j) - var(--m)) * 13px * var(--e,0)), 0, calc(5px + 32px * var(--e,0)));
-  box-shadow:-1px 1px 0 var(--ink),-2px 2px 0 var(--ink),-3px 4px 0 var(--ink),-4px 5px 0 var(--ink);
-  transition:background-color .15s ease, color .15s ease}
-.xv-part::after{content:"+"; position:absolute; right:4px; top:1px; font-family:var(--mono); font-size:11px; line-height:1; color:var(--red); opacity:0; transition:opacity .2s ease}
-.xv-plate.hl .xv-part::after{opacity:1}
-@keyframes xvPulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.6)}}
-.motion .xv-plate.hl .xv-part::after{animation:xvPulse 1.6s ease-in-out infinite}
-.xv-part:hover,.xv-part:focus-visible{background:var(--c); color:var(--paper); outline:none}
-.xv-part:hover::after,.xv-part.sel::after{color:currentColor}
-.xv-part.sel{background:var(--red); color:#fff; border-color:var(--red)}
-.xv-stack.focus .xv-plate:not(.hl){opacity:.5}
-.xv-stack.dim .xv-plate:not(.hl){opacity:.18; pointer-events:none}
-.xv-stack.dim .xv-plate:not(.hl) .xv-part{pointer-events:none}
-.xv-tip{position:absolute; z-index:5; pointer-events:none; background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:.72rem; padding:5px 8px; white-space:nowrap; transform:translate(12px,14px)}
-/* chapter rail */
-.xv-rail{position:absolute; left:14px; top:50%; transform:translateY(-50%); z-index:3; display:grid; gap:10px}
-.xv-rail button{display:flex; align-items:center; gap:8px; background:none; border:0; padding:2px; cursor:pointer; color:var(--soft); font-family:var(--mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase}
-.xv-rail button i{width:11px; height:11px; border:1.5px solid var(--ink); background:var(--card); flex:none; transition:transform .2s ease, background-color .2s ease}
-.xv-rail button span{opacity:0; transform:translateX(-4px); transition:opacity .2s ease, transform .2s ease; background:var(--card); border:1px solid var(--line); padding:2px 6px; white-space:nowrap}
-.xv-rail button:hover span,.xv-rail button:focus-visible span,.xv-rail button.on span{opacity:1; transform:none}
-.xv-rail button.on i{background:var(--red); border-color:var(--red); transform:rotate(45deg) scale(1.15)}
-/* chapter captions, alternating sides */
-.xv-caps{position:absolute; inset:56px 0 0 0; pointer-events:none; z-index:2}
-.xv-capc{position:absolute; top:50%; width:min(31vw,360px); transform:translateY(calc(-50% + var(--y,0px))); opacity:var(--a,0); visibility:hidden; padding:16px 18px 14px; background:color-mix(in srgb,var(--card) 94%,transparent); border:1px solid var(--ink); border-left:7px solid var(--c); box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
-.xv-capc.live{visibility:visible; pointer-events:auto}
-.xv-capc.l{left:max(64px, calc((100vw - var(--max)) / 2 + 20px))}
-.xv-capc.r{right:max(24px, calc((100vw - var(--max)) / 2 + 20px))}
-.xv-capc .n{font-family:var(--head); font-weight:700; font-size:clamp(2.6rem,5vw,4.2rem); line-height:.9; color:var(--c)}
-.xv-capc .k{font-family:var(--mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-top:8px}
-.xv-capc h3{font-size:clamp(1.15rem,2vw,1.5rem); margin:2px 0 4px}
-.xv-capc p{margin:0; color:var(--soft); font-size:.92rem}
-.xv-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
-.xv-chip{font-family:var(--cond); font-weight:600; font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--ink); background:var(--card); color:var(--ink); padding:4px 8px; cursor:pointer}
-.xv-chip:hover,.xv-chip:focus-visible{background:var(--c,var(--ink)); color:var(--paper)}
-/* detail card */
-.xv-detail{position:absolute; z-index:4; right:max(24px, calc((100vw - var(--max)) / 2 + 20px)); bottom:62px; width:min(92vw,370px); padding:14px 16px; font-size:.9rem; border-left:7px solid var(--c,var(--red)); box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 16%,transparent); max-height:62%; overflow:auto}
-.xv-detail .k{font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--soft)}
-.xv-detail h3{font-size:1.2rem; margin:4px 0 2px}
-.xv-detail .tech{font-family:var(--mono); font-size:.74rem; color:var(--blue)}
-.xv-detail p{margin:8px 0 0}
-.xv-detail .proof{font-family:var(--head); font-weight:700; font-size:1.05rem; color:var(--red); border-top:1px dashed var(--line); margin-top:10px; padding-top:8px}
-.xv-detail a{color:var(--blue)}
-.xv-detail .x{position:absolute; right:8px; top:6px; background:none; border:0; font-family:var(--mono); font-size:1rem; color:var(--soft); cursor:pointer; padding:4px 6px}
-.xv-ctl{width:100%; display:flex; align-items:center; gap:12px; padding-block:10px 12px; position:relative; z-index:2}
-.xv-meter{flex:1; height:6px; border:1px solid var(--ink); background:var(--card); position:relative}
-.xv-meter i{position:absolute; inset:0; background:var(--red); transform-origin:0 50%; transform:scaleX(var(--t,0))}
-.xv-pct{font-family:var(--mono); font-size:.72rem; min-width:9ch; text-align:right}
-.xv-hint{font-family:var(--mono); font-size:.68rem; color:var(--dim)}
-@media (max-width:900px){
-  .xv-rail{display:none}
-  .xv-capc,.xv-capc.l,.xv-capc.r{top:auto; bottom:58px; left:12px; right:12px; width:auto; transform:translateY(var(--y,0px)); padding:10px 12px}
-  .xv-capc .n{font-size:1.8rem; float:left; margin-right:10px}
-  .xv-capc .k{margin-top:0}
-  .xv-capc p{font-size:.84rem}
-  .xv-detail{left:12px; right:12px; bottom:58px; width:auto; max-height:52%}
-  .xv-hint{display:none}
-}
-/* without sticky support the drawing is shown as a plain exploded figure */
-.xv.xv-static{height:auto}
-.xv.xv-static .xv-stage{position:relative; height:auto; min-height:860px}
-@media print{.xv{height:auto} .xv-stage{position:relative; height:860px}}
 
 /* ---------- motion: the sheet is drawn as you scroll ---------- */
 /* gated on html.motion, which the script sets only when motion is allowed */
@@ -545,44 +462,20 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
       <button class="btn sm" id="runLegacy" aria-pressed="false">❚❚ Pause</button></div>
     <div class="fig-b">
       <div class="legacy" id="legacyDemo">
-        <div class="pane"><div class="pane-h"><span class="bal">3</span>ERP terminal · AS/400<span class="st" id="st0">idle</span></div><pre class="green" id="green"></pre></div>
-        <div class="pane"><div class="pane-h"><span class="bal">2</span>Data service · REST<span class="st" id="st1">idle</span></div><pre class="code" id="apiOut"></pre></div>
         <div class="pane"><div class="pane-h"><span class="bal">1</span>Agent · tool call<span class="st" id="st2">idle</span></div><div class="chat" id="chat"></div></div>
+        <div class="pane"><div class="pane-h"><span class="bal">2</span>Data service · REST<span class="st" id="st1">idle</span></div><pre class="code" id="apiOut"></pre></div>
+        <div class="pane"><div class="pane-h"><span class="bal">3</span>ERP terminal · AS/400<span class="st" id="st0">idle</span></div><pre class="green" id="green"></pre></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- EXPLODED VIEW -->
-<section id="exploded" class="xv" aria-label="Exploded view of the system I deploy">
-  <div class="xv-stage" id="xvStage">
-    <div class="xv-head wrap">
-      <span class="lbl">Exploded view</span>
-      <h2>One working system. Scroll to take it apart.</h2>
-    </div>
-    <nav class="xv-rail" id="xvRail" aria-label="Exploded view chapters"></nav>
-    <div class="xv-scene" id="xvScene">
-      <div class="xv-floor" aria-hidden="true"></div>
-      <div class="xv-fit" id="xvFit"><div class="xv-stack" id="xvStack"></div></div>
-      <div class="xv-tip" id="xvTip" hidden></div>
-    </div>
-    <div class="xv-caps" id="xvCaps"></div>
-    <aside class="xv-detail box" id="xvDetail" hidden aria-live="polite"></aside>
-    <div class="xv-ctl wrap">
-      <button class="btn sm" id="xvToggle" type="button">Explode</button>
-      <span class="xv-meter" aria-hidden="true"><i></i></span>
-      <span class="xv-pct" id="xvPct">assembled</span>
-      <span class="xv-hint">Drag to rotate · select a part</span>
-    </div>
-  </div>
-</section>
-
 <!-- CASE STUDIES -->
 <section id="work">
   <div class="wrap">
     <div class="sheet-h"><span class="no">01 / 05</span><span class="lbl">Case studies</span><span class="rule"></span></div>
-    <h2>Six problems, from the agent to the shop floor</h2>
-    <p class="intro">The first is the agent system behind the build pipeline, measured on the machines it runs on. The other five each started with sitting next to the people doing the work, and their results are in the customer's own numbers.</p>
+    <h2>Five problems, from the agent to the shop floor</h2>
+    <p class="intro">The first is the agent system behind the build pipeline, measured on the machines it runs on. The other four each started with sitting next to the people doing the work, and their results are in the customer's own numbers.</p>
 
     <article class="cs reveal">
       <div>
@@ -702,23 +595,9 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
       </div>
     </article>
 
-    <article class="cs solo reveal">
-      <div>
-        <div class="tag">CASE D · SOFTWARE THAT MOVES METAL</div>
-        <h3>Closing the loop between a gauge and a CNC machine</h3>
-        <dl class="pbr">
-          <dt>Problem</dt><dd>Operators measured parts, then typed tool-offset corrections into the controller by hand. Drift was caught late, and scrap followed.</dd>
-          <dt>Built</dt><dd>A <b>C# controller</b> that reads Keyence gauges and writes corrections to Siemens 828D tool-offset registers. A <b>deadband</b> ignores in-spec noise and a <b>per-step clamp</b> stops one bad reading from driving the tool.</dd>
-          <dt>Result</dt><dd>Corrections happen every part, inside limits a quality engineer signed off.
-            <div class="dim">scrap 4-5% → 1-2%</div></dd>
-        </dl>
-        <div class="stack">C# · .NET · Keyence TM-X · Siemens 828D · OPC</div>
-      </div>
-    </article>
-
     <article class="cs reveal">
       <div>
-        <div class="tag">CASE E · MACHINE LEARNING FOR PLANNING</div>
+        <div class="tag">CASE D · MACHINE LEARNING FOR PLANNING</div>
         <h3>Scheduling a shop from two ERPs and two years of labor history</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Planners ran the shop from three spreadsheets. The run-time standards in the ERP understated real run time by about a third, so every schedule started from the wrong numbers.</dd>
@@ -769,7 +648,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
 
     <article class="cs reveal">
       <div>
-        <div class="tag">CASE F · AI AS A SHARED SERVICE</div>
+        <div class="tag">CASE E · AI AS A SHARED SERVICE</div>
         <h3>Microsoft 365 Copilot as an AI service, with a legacy ERP as its data source</h3>
         <dl class="pbr">
           <dt>Problem</dt><dd>Staff already had Microsoft 365 Copilot, but it could not see the ERP or the shop floor, and internal apps had no approved way to call a model.</dd>
@@ -853,7 +732,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
       <div class="cell"><div class="k">01</div><h4>Start with the operator, not the ticket</h4><p>The bottleneck is rarely the one named in the meeting. On one product it turned out to be hand-configured installs, not the software. On the shop floor, a study of 54,147 machine-side entries over 90 days showed 38% of good-part counts were keyed in the last hour of a shift, which explained why the live board looked wrong.</p></div>
       <div class="cell"><div class="k">02</div><h4>Agree the number before the work</h4><p>Accept and stop thresholds are set up front. Two roadmap items were retired for missing theirs, with the reasoning written down.</p></div>
       <div class="cell"><div class="k">03</div><h4>Price AI by what it costs to run</h4><p>Credits sized against measured cost to serve, the paywall placed after first value, and work priced per unit instead of per project.</p></div>
-      <div class="cell"><div class="k">04</div><h4>Payback over novelty</h4><p>Days per quote, scrap percentage, dollars per drawing. If a system cannot move a number the business already tracks, it does not get built.</p></div>
+      <div class="cell"><div class="k">04</div><h4>Payback over novelty</h4><p>Days per quote, dollars per drawing. If a system cannot move a number the business already tracks, it does not get built.</p></div>
     </div>
   </div>
 </section>
@@ -873,7 +752,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
       </div>
     </div>
     <div class="grid3 reveal">
-      <div class="cell"><div class="k">ON SITE · KUBERNETES</div><h4>Next to the ERP and the machines</h4><p>ERP data services, machine control and local AI models run on an on-site cluster, so production keeps going if the internet link drops and sensitive data stays in the building.</p></div>
+      <div class="cell"><div class="k">ON SITE · KUBERNETES</div><h4>Next to the ERP</h4><p>ERP data services and local AI models run on an on-site cluster, so production keeps going if the internet link drops and sensitive data stays in the building.</p></div>
       <div class="cell"><div class="k">AWS</div><h4>Elastic and off-site work</h4><p>Amazon EKS for services that need to scale, ECR for images, S3 for off-site backups and documents, RDS for managed databases, CloudWatch for alarms, and one least-privilege IAM role per workload.</p></div>
       <div class="cell"><div class="k">ONE PIPELINE</div><h4>Build once, deploy to both</h4><p>The same image and Helm chart go to both clusters, with a values file per environment. Moving a service between site and cloud is a configuration change, not a rewrite.</p></div>
     </div>
@@ -927,14 +806,13 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
     </div>
 
     <div class="sub-h" id="security"><span class="lbl">Cybersecurity</span><h3>Defence in depth, from the firewall to the agent</h3></div>
-    <p class="sub-p">Connecting AI to an ERP and to machines that cut metal raises the stakes. Security is designed in at every layer, so one failure never reaches a system of record.</p>
+    <p class="sub-p">Connecting AI to an ERP raises the stakes. Security is designed in at every layer, so one failure never reaches a system of record.</p>
     <div class="grid3 reveal">
       <div class="cell"><div class="k">PERIMETER</div><h4>One door in</h4><p>Sophos XGS firewall, a single HTTPS entry point, direct IP and port access blocked. Administration only over WireGuard or Tailscale.</p></div>
       <div class="cell"><div class="k">TRANSPORT</div><h4>Encrypted everywhere</h4><p>TLS on every app through nginx, with a wildcard certificate from an internal certificate authority and a documented renewal procedure.</p></div>
       <div class="cell"><div class="k">IDENTITY</div><h4>Single sign-on, short-lived tokens</h4><p>SAML and OIDC for every app. Access is granted and revoked once, at the identity layer, instead of in each system.</p></div>
       <div class="cell"><div class="k">DATA</div><h4>Least privilege by default</h4><p>Read-only database roles for dashboards, least-privilege IAM per cloud job, and writes only through narrow, audited endpoints.</p></div>
       <div class="cell"><div class="k">AI</div><h4>Agents on a short leash</h4><p>Typed tools instead of raw SQL, local models so sensitive data stays on site, and one shared rate limiter and budget for every agent.</p></div>
-      <div class="cell"><div class="k">MACHINES</div><h4>Software cannot overdrive hardware</h4><p>Machine writes go through one control service with a deadband and a per-step clamp, so no single command can overdrive a tool. Remote access to cells is VPN only.</p></div>
     </div>
   </div>
 </section>
@@ -951,7 +829,6 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
     </div>
     <ol class="box notes reveal" aria-label="Design notes">
       <li><b>Confidence from physics.</b> Score AI output by what can be checked, not by what the model claims.</li>
-      <li><b>Clamp anything that touches a machine.</b> Automation walks to the answer; it does not jump.</li>
       <li><b>Escalate on evidence.</b> Every step up in cost has to be earned by the step below.</li>
       <li><b>One release, per-site config.</b> Sites differ in values, never in code.</li>
       <li><b>Read-only until proven otherwise.</b> Writes go through narrow endpoints with an owner.</li>
@@ -978,11 +855,10 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
         <tr><td><span class="no">D-02</span>Where workloads run</td><td data-l="Chose">Hybrid: Kubernetes on site and on AWS, one pipeline</td><td data-l="Gave up">The simplicity of one environment; two clusters to operate and keep in step</td><td data-l="Why">Systems that talk to the ERP and the machines stay beside them and survive a dropped internet link. Elastic work, off-site backups and anything bursty runs on AWS, where capacity is rented by the hour.</td></tr>
         <tr><td><span class="no">D-03</span>Which model does the work</td><td data-l="Chose">Local first, premium only on evidence</td><td data-l="Gave up">Peak accuracy on the first pass; a more complex pipeline</td><td data-l="Why">Cost falls by more than half and most data never leaves the site. The accuracy is recovered by escalating only the uncertain rows.</td></tr>
         <tr><td><span class="no">D-04</span>How to trust AI output</td><td data-l="Chose">Deterministic checks against physics</td><td data-l="Gave up">Generality; each document type needs its own checks</td><td data-l="Why">A model's own confidence score is not calibrated. Geometry and mass either agree with the drawing or they do not.</td></tr>
-        <tr><td><span class="no">D-05</span>How hard the controller corrects</td><td data-l="Chose">Deadband and a per-step clamp</td><td data-l="Gave up">Speed; it takes several parts to return to nominal</td><td data-l="Why">One bad gauge reading can never scrap a part or crash a tool. Slow and bounded beats fast and occasionally wrong.</td></tr>
-        <tr><td><span class="no">D-06</span>Database availability</td><td data-l="Chose">Availability groups tuned for zero data loss</td><td data-l="Gave up">Some write latency and extra hardware</td><td data-l="Why">For a system of record, losing a committed transaction costs far more than a few milliseconds per write. Failover was tested, not assumed.</td></tr>
-        <tr><td><span class="no">D-07</span>Rolling up quote costs</td><td data-l="Chose">One recursive query over the parts graph, with cycle guards</td><td data-l="Gave up">Simplicity; recursive SQL is harder to read than a loop in application code</td><td data-l="Why">A nested bill of materials is a graph. Walking it in the database is one round trip instead of one query per part, and the cycle guard stops a bad parent link from looping forever.</td></tr>
-        <tr><td><span class="no">D-08</span>Running the robot simulator</td><td data-l="Chose">Docker containers, reached through the browser over one HTTPS port</td><td data-l="Gave up">The vendor's standard virtual-machine setup and native-client performance</td><td data-l="Why">Company infrastructure did not allow engineer-run virtual machines. Containers needed no exception, nothing has to be installed on a laptop, and there is one port to secure and audit.</td></tr>
-        <tr><td><span class="no">D-09</span>Many sites, one product</td><td data-l="Chose">One release with per-site configuration</td><td data-l="Gave up">Quick one-off customisation for a single site</td><td data-l="Why">Forks diverge and every fix has to be made several times. Configuration keeps every site on the same tested build.</td></tr>
+        <tr><td><span class="no">D-05</span>Database availability</td><td data-l="Chose">Availability groups tuned for zero data loss</td><td data-l="Gave up">Some write latency and extra hardware</td><td data-l="Why">For a system of record, losing a committed transaction costs far more than a few milliseconds per write. Failover was tested, not assumed.</td></tr>
+        <tr><td><span class="no">D-06</span>Rolling up quote costs</td><td data-l="Chose">One recursive query over the parts graph, with cycle guards</td><td data-l="Gave up">Simplicity; recursive SQL is harder to read than a loop in application code</td><td data-l="Why">A nested bill of materials is a graph. Walking it in the database is one round trip instead of one query per part, and the cycle guard stops a bad parent link from looping forever.</td></tr>
+        <tr><td><span class="no">D-07</span>Running the robot simulator</td><td data-l="Chose">Docker containers, reached through the browser over one HTTPS port</td><td data-l="Gave up">The vendor's standard virtual-machine setup and native-client performance</td><td data-l="Why">Company infrastructure did not allow engineer-run virtual machines. Containers needed no exception, nothing has to be installed on a laptop, and there is one port to secure and audit.</td></tr>
+        <tr><td><span class="no">D-08</span>Many sites, one product</td><td data-l="Chose">One release with per-site configuration</td><td data-l="Gave up">Quick one-off customisation for a single site</td><td data-l="Why">Forks diverge and every fix has to be made several times. Configuration keeps every site on the same tested build.</td></tr>
       </tbody>
     </table>
   </div>
@@ -1034,7 +910,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
         </article>
         <article class="job">
           <div class="when">Education</div>
-          <div><h3>MS Computer Science, University of Florida<small>PG Diploma in ML &amp; AI, IIIT Bangalore · BS Electronics &amp; Communication, GITAM</small></h3></div>
+          <div><h3>MS Computer Science, University of Florida<small>PG Diploma in ML &amp; AI, IIIT Bangalore · B.Tech Electronics &amp; Communication, GITAM</small></h3></div>
         </article>
       </div>
 
@@ -1044,7 +920,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
           <tr><th>#</th><th>Part</th><th>What I use</th></tr>
           <tr><td>01</td><td>AI and ML</td><td>AI agents, multi-agent orchestration, MCP servers and tool design, context engineering with knowledge graphs, retrieval, LLM evaluation, model routing, vision pipelines, ML models trained and benchmarked on operational data, schedule optimisation</td></tr>
           <tr><td>02</td><td>Agent frameworks</td><td>LangChain, LangGraph, Claude Agent SDK, Claude Code, Model Context Protocol, Microsoft Copilot Studio, Microsoft 365 Copilot, Hermes, OpenCode, Ollama for local models</td></tr>
-          <tr><td>03</td><td>Development</td><td>Full-stack delivery: APIs, web, mobile and machine control, with tests, code review and versioned releases</td></tr>
+          <tr><td>03</td><td>Development</td><td>Full-stack delivery: APIs, web and mobile, with tests, code review and versioned releases</td></tr>
           <tr><td>04</td><td>Scalable systems</td><td>Built to grow and stay fast: distributed services, high availability, performance tuning, caching and rate limiting, with the right algorithm and data structure for each workload</td></tr>
           <tr><td>05</td><td>Languages</td><td>Python, C# / .NET, TypeScript, SQL. Rust <span class="new">NEW SERVICES</span> for protocol bridges and edge agents</td></tr>
           <tr><td>06</td><td>Cloud</td><td>AWS: EKS, ECR, EMR, Glue, Step Functions, RDS, S3, CloudWatch, ECS, AppSync, IAM. Hybrid on-site and cloud Kubernetes</td></tr>
@@ -1053,7 +929,7 @@ html.nomo *,html.nomo *::before,html.nomo *::after{animation:none!important; tra
           <tr><td>09</td><td>Security</td><td>Firewalls, VPN, TLS and internal PKI, SAML / OIDC, least-privilege IAM, read-only roles</td></tr>
           <tr><td>10</td><td>Data</td><td>PostgreSQL, SQL Server, DB2 for i, Spark, Databricks, Neo4j</td></tr>
           <tr><td>11</td><td>Web</td><td>FastAPI, React, Next.js, React Native, GraphQL</td></tr>
-          <tr><td>12</td><td>Shop floor</td><td>Siemens 828D, Keyence gauges, OPC, Power Automate, Infor LN, Epicor CMS on IBM i</td></tr>
+          <tr><td>12</td><td>ERP and workflow</td><td>Power Automate, Infor LN, Epicor CMS on IBM i</td></tr>
           <tr><td>13</td><td>Business</td><td>Operator discovery, unit economics, pricing and packaging, experiment design</td></tr>
         </table>
         <div class="side">
@@ -1222,7 +1098,7 @@ function loopDemo(el, btn, cycle, gap){
 
 /* ---------- Fig. 1: legacy → API → agent ---------- */
 (function(){
-  const green = $("green"), api = $("apiOut"), chat = $("chat"), panes = [...document.querySelectorAll("#legacyDemo .pane")];
+  const green = $("green"), api = $("apiOut"), chat = $("chat"), panes = [green, api, chat].map(e => e.closest(".pane"));
   const st = [$("st0"), $("st1"), $("st2")];
   const screen =
 ' ITEM INQUIRY              ERP400   11/12/26\n' +
@@ -1281,7 +1157,7 @@ function loopDemo(el, btn, cycle, gap){
 /* ---------- Fig. 2: unified knowledge graph ---------- */
 (function(){
   const cv = $("kgCanvas"), g = cv.getContext("2d"), log = $("kgLog"); let W = 600; const H = 300;
-  const names = ["quoting-api", "erp-data-service", "shop-dashboard", "mobile-app", "identity", "deployer", "vision-pipeline", "cnc-control", "mcp-server", "workflows", "frontend-orders", "frontend-parts", "schema-explorer", "infra"];
+  const names = ["quoting-api", "erp-data-service", "shop-dashboard", "mobile-app", "identity", "deployer", "vision-pipeline", "operator-app", "mcp-server", "workflows", "frontend-orders", "frontend-parts", "schema-explorer", "infra"];
   let seed = 11; const rnd = () => { seed = seed * 16807 % 2147483647; return seed / 2147483647; };
   const hubs = names.map((n, i) => {
     const a = i / names.length * 6.283 + (rnd() - .5) * .25, r = i === 0 ? 0 : .30 + rnd() * .13;
@@ -1316,7 +1192,7 @@ function loopDemo(el, btn, cycle, gap){
   const queries = [
     { q: "Where is a quote's cost rolled up, and who calls it?", calls: ['find_symbol("rollup_cost")', 'trace_callers(depth=2)'], path: [0, 2, 3], a: "defined in quoting-api, called from shop-dashboard and mobile-app" },
     { q: "What breaks if the ERP item schema changes?", calls: ['impact_of("erp-data-service.Item")'], path: [1, 0, 8, 9], a: "quoting-api, mcp-server and workflows read that type" },
-    { q: "Which services ship through the deploy pipeline?", calls: ['neighbors("deployer", rel="DEPLOYS")'], path: [5, 0, 7, 13], a: "quoting-api, cnc-control and infra are wired to it" }
+    { q: "Which services ship through the deploy pipeline?", calls: ['neighbors("deployer", rel="DEPLOYS")'], path: [5, 0, 7, 13], a: "quoting-api, operator-app and infra are wired to it" }
   ];
   let qi = 0;
   const line = (c, t) => { const d = document.createElement("div"); d.className = c; d.textContent = t; log.appendChild(d); };
@@ -1472,7 +1348,7 @@ function loopDemo(el, btn, cycle, gap){
   const tiers = [
     ["Experience", [
       ["quote", "Quoting platform", "React · Vite", "Estimators build quotes against live ERP prices and recursive cost roll-ups.", "The front end talks only to the API layer, so the ERP can change without a front-end release.", ["api", "auth", "pg"]],
-      ["dash", "Shop dashboards", "Next.js", "Live control limits, machine status and cell health for supervisors.", "Served with read-only database roles. A dashboard bug can never write to production data.", ["api", "loop", "pg"]],
+      ["dash", "Shop dashboards", "Next.js", "Live machine status for supervisors.", "Served with read-only database roles. A dashboard bug can never write to production data.", ["api", "pg"]],
       ["mobile", "Mobile app", "React Native", "Time tracking on iOS and Android with optimistic clock-in and out.", "Silent token renewal, so nobody is bounced to a login screen mid-shift.", ["auth", "api"]],
       ["assistant", "AI assistant", "MCP clients", "Plain-language questions over ERP, catalogue and code.", "The agent only sees narrow, typed tools. It cannot run arbitrary SQL against a system of record.", ["mcp", "router"]]]],
     ["AI", [
@@ -1483,14 +1359,12 @@ function loopDemo(el, btn, cycle, gap){
     ["Integration", [
       ["api", "Data services", "FastAPI · async SQLAlchemy", "The single front door to every system of record.", "A material-code proxy hides ERP quirks behind stable contracts that apps and agents depend on.", ["as400", "pg", "sqlsrv", "quote", "dash", "mcp", "vision"]],
       ["auth", "Identity", "SAML · OIDC", "Single sign-on for every app, with one-click access provisioning.", "Access is granted once at the identity layer instead of toggled by hand in each system.", ["quote", "mobile", "api"]],
-      ["flows", "Workflow automation", "Power Automate · events", "Moves an order from entry to invoicing across teams.", "Change-driven notifications go to the owning team, so nothing waits in an inbox.", ["sp", "api"]],
-      ["loop", "Control loop", "C# · .NET", "Reads gauges and writes tool-offset corrections back to CNC cells.", "Deadband plus per-step clamp: the loop cannot overreact to noise.", ["cnc", "dash"]]]],
+      ["flows", "Workflow automation", "Power Automate · events", "Moves an order from entry to invoicing across teams.", "Change-driven notifications go to the owning team, so nothing waits in an inbox.", ["sp", "api"]]]],
     ["Systems of record", [
       ["as400", "AS/400 ERP", "DB2 for i · ODBC", "Decades of pricing, inventory and routing data behind green screens.", "Wrapped, not replaced. The business keeps its system and gains an API.", ["api"]],
       ["pg", "PostgreSQL", "application data", "Quotes, cost roll-ups with cycle guards, attachments.", "Migrations run in the pipeline; dashboards get separate read-only roles.", ["api", "quote", "dash"]],
       ["sqlsrv", "SQL Server", "Always On", "Enterprise data on availability groups.", "Failover is tested, not assumed.", ["api"]],
-      ["sp", "SharePoint", "lists", "Where the business already tracks orders.", "Meet people where they work instead of forcing a new tool on day one.", ["flows"]],
-      ["cnc", "CNC & gauges", "Siemens · Keyence", "Machine controllers and in-line measurement.", "Remote access only over WireGuard or Tailscale.", ["loop"]]]],
+      ["sp", "SharePoint", "lists", "Where the business already tracks orders.", "Meet people where they work instead of forcing a new tool on day one.", ["flows"]]]],
     ["Platform", [
       ["git", "Push-to-deploy", "Gitea · webhooks", "Self-hosted Git that builds on push to main and deploys to both clusters.", "One pipeline for site and cloud, so a fix ships the same way everywhere.", ["k8s", "aws"]],
       ["k8s", "Kubernetes", "on site · Amazon EKS · Helm", "Every service containerised, on an on-site cluster and on Amazon EKS.", "The same images and charts run in both, with a values file per environment.", ["git", "aws", "obs", "api", "edge"]],
@@ -1519,158 +1393,6 @@ $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("mail").textContent.trim()); t.hidden = false; setTimeout(() => t.hidden = true, 1600); }
   catch (e) { const r = document.createRange(); r.selectNodeContents($("mail")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 });
-
-/* ---------- exploded view ---------- */
-{
-  /* bottom layer first. part: [id, name, tech, what it does, design decision, proof, link] */
-  const LAYERS = [
-    ["Platform", "--soft", "Where everything runs and how it ships.", [
-      ["deploy", "Push to deploy", "Gitea · webhooks", "A push to main builds, tests, migrates and rolls out. Nobody logs in to a server.", "One pipeline for every service, so a release is a routine event and not a ceremony.", "about 11 services on push-to-deploy", "#platform"],
-      ["k8s", "Kubernetes", "on site · Amazon EKS · Helm", "The same image and chart run next to the ERP and in the cloud.", "Sites differ in a values file, never in code.", "one release, per-site configuration", "#platform"],
-      ["aws", "AWS", "EKS · ECR · S3 · RDS · IAM", "Elastic and off-site work: registries, backups, managed databases.", "One least-privilege role per workload.", "off-site backups with versioning", "#platform"],
-      ["edge", "Edge and access", "nginx · TLS · websockify", "One HTTPS door for every app, and a bridge that puts a TCP-only tool in a browser tab.", "Direct ports are firewalled, so there is one place to secure and audit.", "only 443 exposed", "#platform"],
-      ["mon", "Monitoring", "Uptime Kuma · CloudWatch", "Web addresses, databases, containers, backup jobs and certificate expiry on one status page.", "A system the customer cannot see failing is a system they cannot own.", "29 monitors on site", "#platform"]]],
-    ["Systems of record", "--ink", "What the business already runs on. Wrapped, never replaced.", [
-      ["as400", "AS/400 ERP", "DB2 for i · 5250", "Prices, stock, routings and work orders, behind green screens.", "Read through a restricted account. The ERP itself is never modified.", "zero changes to the legacy system", "#work"],
-      ["pg", "PostgreSQL", "application data", "Quotes, schedules, inspection records and app state.", "Dashboards get read-only roles, so a display bug cannot write.", "nightly dumps with verified restores", "#platform"],
-      ["sqlsrv", "SQL Server", "Always On", "Systems of record that cannot lose a committed transaction.", "Tuned for zero data loss, with failover tested and not assumed.", "99.99% uptime", "#experience"],
-      ["sp", "SharePoint", "lists · libraries", "The lists and document libraries teams already work in.", "Structured for retrieval before any agent is pointed at them.", "27 print-family datasets in one part master", "#adoption"],
-      ["cnc", "CNC and gauges", "Siemens 828D · Keyence", "The machines that cut metal and the gauges that measure the parts.", "Software reaches them through one control service only.", "writes are clamped per step", "#work"]]],
-    ["Integration", "--blue", "The single front door between old systems and new software.", [
-      ["api", "Data services", "FastAPI · async SQLAlchemy", "Live pricing, stock, catalogue and routes as JSON, for apps and agents alike.", "A material-code proxy hides ERP quirks behind stable, typed contracts.", "every new app starts from the same API", "#work"],
-      ["auth", "Identity", "SAML · OIDC", "Single sign-on for every app, with short-lived tokens.", "Access is granted and revoked once, at the identity layer.", "one sign-on for every app", "#platform"],
-      ["flows", "Workflow automation", "Power Automate · events", "Moves an order from entry to invoicing across teams.", "Each stage is triggered by the one before it, so nothing waits in an inbox.", "12+ teams, about 120 users", "#experience"],
-      ["loop", "Control loop", "C# · .NET", "Reads the gauge and writes the tool-offset correction, every part.", "A deadband and a per-step clamp, so one bad reading cannot drive the tool.", "scrap 4-5% → 1-2%", "#work"]]],
-    ["AI", "--ok", "Models are one component. The limits around them are the engineering.", [
-      ["router", "Model router", "budget · complexity gate", "Routine work goes to local models. A premium model is called only on evidence.", "One rate limiter and one spend cap for every agent.", "−57% against all-premium", "#work"],
-      ["local", "Local models", "Ollama · Qwen", "Open models on site, on ordinary hardware.", "Sensitive data never leaves the building, and the marginal cost is zero.", "prices stripped before any AI call", "#system"],
-      ["vision", "Vision extraction", "OCR · vision model", "Turns scanned engineering drawings into catalogue-valid rows.", "Deterministic checks (geometry, mass, OCR agreement) decide what a person reviews.", "97 part families", "#work"],
-      ["mcp", "MCP and graph", "tree-sitter · Neo4j", "A deterministic tool server over a multi-repository knowledge graph.", "Agents call narrow, typed tools. They never write raw SQL.", "16 tools · 111 tests", "#agentic"],
-      ["copilot", "Copilot service", "OpenAI-compatible API", "Each person's own Microsoft 365 Copilot, exposed as a standard AI service for internal apps.", "A key and a model per app, and answers must come from rows read in that chat.", "0 of 101 unsafe statements got through after the fix", "#work"]]],
-    ["Experience", "--red", "What people actually touch.", [
-      ["quote", "Quoting platform", "React · Vite", "Estimators build quotes against live ERP prices and recursive cost roll-ups.", "The front end talks only to the API layer, so the ERP can change underneath it.", "2-3 days → 1 day per quote", "#work"],
-      ["dash", "Shop dashboards", "Next.js", "Control limits, machine status and cell health for supervisors.", "Read-only by construction.", "read-only database role", "#work"],
-      ["mobile", "Mobile app", "React Native", "Time tracking on iOS and Android with optimistic clock in and out.", "Silent token renewal, so nobody is bounced to a login mid-shift.", "68 automated tests", "#experience"],
-      ["assistant", "AI assistant", "Copilot · MCP clients", "Plain-language questions over the ERP, the catalogue and the code.", "It reads what is on screen and runs only the actions the app lists.", "answers matched direct ERP queries", "#work"]]]
-  ];
-  const track = $("exploded"), stage = $("xvStage"), stack = $("xvStack"), fit = $("xvFit"), scene = $("xvScene"), caps = $("xvCaps"),
-        detail = $("xvDetail"), rail = $("xvRail"), tip = $("xvTip"), pct = $("xvPct"), toggle = $("xvToggle");
-  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const N = LAYERS.length, parts = {}; let total = 0;
-  stack.innerHTML = LAYERS.map((l, i) => {
-    const m = (l[3].length - 1) / 2;
-    return '<div class="xv-plate" data-l="' + i + '" style="--c:var(' + l[1] + ')"><div class="xv-parts">' +
-      l[3].map((q, j) => { parts[q[0]] = { l: i, q }; total++; return '<button type="button" class="xv-part" data-p="' + q[0] + '" style="--j:' + j + ';--m:' + m + '" aria-label="' + esc(q[1] + ", " + l[0] + " layer") + '">' + esc(q[1]) + '</button>'; }).join("") +
-      '</div><b><i>' + (i + 1) + '</i>' + esc(l[0]) + '</b></div>';
-  }).join("");
-  const plates = [...stack.querySelectorAll(".xv-plate")];
-
-  /* chapters run top layer first: the lid comes off, then each layer under it */
-  const A0 = .06, LEN = .15, HOLD = A0 + N * LEN, BACK = .91;
-  const chapStart = c => A0 + c * LEN;
-  const chips = i => '<div class="xv-row">' + LAYERS[i][3].map(q => '<button type="button" class="xv-chip" data-p="' + q[0] + '">' + esc(q[1]) + '</button>').join("") + '</div>';
-  caps.innerHTML = LAYERS.map((l, i) => { const c = N - 1 - i; return '<div class="xv-capc ' + (c % 2 ? "l" : "r") + '" data-c="' + c + '" style="--c:var(' + l[1] + ')"><div class="n">0' + (i + 1) + '</div><div class="k">Layer ' + (i + 1) + ' of ' + N + '</div><h3>' + esc(l[0]) + '</h3><p>' + esc(l[2]) + '</p>' + chips(i) + '</div>'; }).join("") +
-    '<div class="xv-capc l" data-c="' + N + '" style="--c:var(--ink)"><div class="n">' + total + '</div><div class="k">Bill of materials</div><h3>' + N + ' layers, ' + total + ' parts</h3><p>Every part can be replaced on its own. Select any part to see what it does, the decision behind it and the number it moved.</p></div>';
-  const capEls = [...caps.querySelectorAll(".xv-capc")].sort((a, b) => a.dataset.c - b.dataset.c);
-  const stops = [["Assembled", 0]].concat(LAYERS.map((l, i) => [l[0], chapStart(N - 1 - i) + LEN * .55]).reverse(), [["Exploded", HOLD + .03]]);
-  rail.innerHTML = stops.map((st, k) => '<button type="button" data-k="' + k + '"><i></i><span>' + esc(st[0]) + '</span></button>').join("");
-  const railBtns = [...rail.querySelectorAll("button")];
-
-  let sel = null, selLayer = null, cur = 0, curP = 0;
-  const mark = i => { plates.forEach((pl, k) => pl.classList.toggle("hl", k === i)); };
-  function openDetail(html, color){ detail.innerHTML = '<button type="button" class="x" data-close="1" aria-label="Close">×</button>' + html; detail.style.setProperty("--c", "var(" + color + ")"); detail.hidden = false; }
-  function showLayer(i){
-    sel = null; selLayer = i; stack.querySelectorAll(".xv-part.sel").forEach(b => b.classList.remove("sel")); mark(i); stack.classList.add("dim");
-    openDetail('<div class="k">Layer ' + (i + 1) + ' of ' + N + '</div><h3>' + esc(LAYERS[i][0]) + '</h3><p>' + esc(LAYERS[i][2]) + '</p>' + chips(i), LAYERS[i][1]);
-  }
-  function showPart(id){
-    const o = parts[id]; if (!o) return; const q = o.q; sel = id; selLayer = o.l;
-    stack.querySelectorAll(".xv-part").forEach(b => b.classList.toggle("sel", b.dataset.p === id)); mark(o.l); stack.classList.add("dim");
-    openDetail('<div class="k">' + (o.l + 1) + ' · ' + esc(LAYERS[o.l][0]) + '</div><h3>' + esc(q[1]) + '</h3><div class="tech">' + esc(q[2]) + '</div><p>' + esc(q[3]) + '</p><p><b>Design decision.</b> ' + esc(q[4]) + '</p><div class="proof">' + esc(q[5]) + '</div>' +
-      '<div class="xv-row"><a href="' + q[6] + '">See it in the work</a></div><div class="xv-row"><button type="button" class="xv-chip" data-l="' + o.l + '">Other parts in this layer</button></div>', LAYERS[o.l][1]);
-  }
-  function clear(){ sel = null; selLayer = null; stack.querySelectorAll(".xv-part.sel").forEach(b => b.classList.remove("sel")); stack.classList.remove("dim"); detail.hidden = true; frame(); }
-
-  /* one number, p, from the scroll position inside the tall track; everything else is derived from it */
-  const clamp = x => Math.min(1, Math.max(0, x));
-  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-  const scrub = CSS.supports("position", "sticky");
-  if (!scrub) track.classList.add("xv-static");
-  let queued = false, rz = 0, rx = 0;
-  const span = () => track.offsetHeight - innerHeight;
-  function go(p){ scrollTo({ top: track.getBoundingClientRect().top + scrollY + span() * p, behavior: reduce ? "auto" : "smooth" }); }
-  function frame(){
-    queued = false;
-    let p = HOLD + .03;
-    if (scrub) { const sp = span(); p = sp > 0 ? clamp(-track.getBoundingClientRect().top / sp) : 0; }
-    curP = p;
-    const back = 1 - ease(clamp((p - BACK) / (1 - BACK)));
-    /* gap j sits between layer j and j+1 and opens in the chapter of the layer above it */
-    const g = []; for (let j = 0; j < N - 1; j++) g.push(ease(clamp((p - chapStart(N - 2 - j)) / (LEN * .6))) * back);
-    const t = g.reduce((a, b) => a + b, 0) / g.length; cur = t;
-    let z = 0; const zs = [0]; for (let j = 0; j < N - 1; j++) { z += 17 + 116 * g[j]; zs.push(z); }
-    let focus = -1;
-    plates.forEach((pl, i) => {
-      const c = N - 1 - i, e = ease(clamp((p - chapStart(c) - LEN * .15) / (LEN * .5))) * back;
-      pl.style.setProperty("--z", (zs[i] - z / 2).toFixed(1) + "px");
-      pl.style.setProperty("--o", ((i - (N - 1) / 2) * t).toFixed(3));
-      pl.style.setProperty("--e", e.toFixed(3));
-    });
-    capEls.forEach(el => {
-      const c = +el.dataset.c, s0 = c < N ? chapStart(c) : HOLD, s1 = c < N ? s0 + LEN : BACK;
-      const a = Math.min(clamp((p - s0 - LEN * .22) / (LEN * .22)), clamp((s1 - p) / (LEN * .2)));
-      el.style.setProperty("--a", a.toFixed(3)); el.style.setProperty("--y", ((1 - a) * 22).toFixed(1) + "px");
-      el.classList.toggle("live", a > .05);
-      if (c < N && a > .35) focus = N - 1 - c;
-    });
-    if (sel == null && selLayer == null) { mark(focus < 0 ? null : focus); stack.classList.toggle("focus", focus >= 0); }
-    else stack.classList.remove("focus");
-    stage.style.setProperty("--t", t.toFixed(3));
-    pct.textContent = t < .02 ? "assembled" : t > .98 ? "exploded" : Math.round(t * 100) + "% apart";
-    toggle.textContent = t < .5 ? "Explode" : "Assemble";
-    let on = 0; stops.forEach((st, k) => { if (p >= st[1] - LEN * .5) on = k; }); if (p > BACK + .04) on = 0;
-    railBtns.forEach((b, k) => b.classList.toggle("on", k === on));
-  }
-  function fitScene(){ const w = scene.clientWidth, h = scene.clientHeight; if (w && h) fit.style.setProperty("--s", Math.max(.4, Math.min(w / 780, h / 860, 1.35)).toFixed(3)); }
-  const tick = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
-
-  /* drag to rotate; a drag never counts as a click */
-  let down = null, dragged = false;
-  scene.addEventListener("pointerdown", e => { if (e.button) return; down = { x: e.clientX, y: e.clientY, rz, rx }; dragged = false; });
-  addEventListener("pointermove", e => {
-    if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (!dragged && Math.hypot(dx, dy) < 6) return;
-    if (!dragged && e.pointerType === "touch" && Math.abs(dy) > Math.abs(dx)) { down = null; return; }   /* vertical swipe is a scroll */
-    dragged = true; scene.classList.add("drag"); tip.hidden = true;
-    rz = Math.max(-70, Math.min(70, down.rz + dx * .28)); rx = Math.max(-22, Math.min(16, down.rx - dy * .14));
-    stack.style.setProperty("--rz", rz.toFixed(1) + "deg"); stack.style.setProperty("--rx", rx.toFixed(1) + "deg");
-  });
-  const up = () => { down = null; scene.classList.remove("drag"); };
-  addEventListener("pointerup", up); addEventListener("pointercancel", up);
-  scene.addEventListener("click", e => {
-    if (dragged) { dragged = false; e.stopPropagation(); return; }
-    const b = e.target.closest(".xv-part"); if (b) return showPart(b.dataset.p);
-    const pl = e.target.closest(".xv-plate"); if (pl) return showLayer(+pl.dataset.l);
-    if (sel || selLayer != null) clear();
-  });
-  scene.addEventListener("dblclick", () => { rz = 0; rx = 0; stack.style.setProperty("--rz", "0deg"); stack.style.setProperty("--rx", "0deg"); });
-  stack.addEventListener("pointermove", e => {
-    const b = e.target.closest(".xv-part"); if (!b || down || e.pointerType === "touch") { tip.hidden = true; return; }
-    const o = parts[b.dataset.p], r = scene.getBoundingClientRect();
-    tip.textContent = o.q[1] + " · " + o.q[2]; tip.hidden = false;
-    tip.style.left = Math.min(e.clientX - r.left, r.width - 240) + "px"; tip.style.top = (e.clientY - r.top) + "px";
-  });
-  stack.addEventListener("pointerleave", () => { tip.hidden = true; });
-  const pick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.p) showPart(b.dataset.p); else if (b.dataset.close) clear(); else if (b.dataset.l != null) showLayer(+b.dataset.l); };
-  caps.addEventListener("click", pick); detail.addEventListener("click", pick);
-  rail.addEventListener("click", e => { const b = e.target.closest("button"); if (b && scrub) { clear(); go(stops[+b.dataset.k][1]); } });
-  addEventListener("keydown", e => { if (e.key === "Escape" && (sel || selLayer != null)) clear(); });
-  if (scrub) addEventListener("scroll", tick, { passive: true });
-  addEventListener("resize", () => { fitScene(); tick(); });
-  toggle.addEventListener("click", () => { if (scrub) go(cur < .5 ? HOLD + .03 : 0); });
-  if (!scrub) toggle.hidden = true;
-  fitScene(); frame(); addEventListener("load", () => { fitScene(); frame(); });
-}
 
 })();
 </script>
